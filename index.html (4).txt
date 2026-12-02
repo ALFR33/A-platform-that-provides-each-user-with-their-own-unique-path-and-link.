@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منشئ الصفحات الشخصية الاحترافية | 50 لغة وألوان احترافية</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --border: rgba(255, 255, 255, 0.12);
+      --success: #22c55e;
+      --warn: #fbbf24;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #1e293b, var(--bg) 62%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 56px;
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; }
+
+    header.top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding: 18px 24px;
+      background: rgba(17, 24, 39, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+    }
+
+    header.top-bar h1 { margin: 0 0 4px; font-size: 1.35rem; }
+    header.top-bar p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .mode-switch { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    button, .file-label {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--card);
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button:hover, .file-label:hover { transform: translateY(-1px); background: #273549; }
+
+    button.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101d;
+      border: none;
+    }
+
+    button.danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+      padding: 8px 12px;
+      font-size: 0.82rem;
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .grid-layout.preview-only { grid-template-columns: 1fr; max-width: 660px; margin: 0 auto; }
+    .grid-layout.preview-only .builder-panel { display: none; }
+
+    .panel {
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.32);
+    }
+
+    .panel h2 {
+      margin: 0 0 16px;
+      font-size: 1.1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .section-box {
+      background: rgba(30, 41, 59, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-title { font-size: 0.94rem; font-weight: 700; color: var(--accent); margin: 0 0 12px; }
+    .field { margin-bottom: 13px; }
+    .field:last-child { margin-bottom: 0; }
+
+    label { display: block; margin-bottom: 6px; font-size: 0.85rem; color: #cbd5e1; font-weight: 600; }
+
+    input[type="text"], input[type="url"], textarea, select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    input[type="color"] {
+      width: 52px;
+      height: 42px;
+      padding: 2px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      cursor: pointer;
+    }
+
+    input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    textarea { min-height: 96px; resize: vertical; line-height: 1.6; }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .color-swatches {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .swatch-btn {
+      height: 36px;
+      border-radius: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      padding: 0;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .swatch-btn.active {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px var(--accent);
+      transform: scale(1.05);
+    }
+
+    .custom-color-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .custom-color-row span { font-size: 0.84rem; color: #cbd5e1; font-weight: 600; }
+
+    .upload-dropzone {
+      border: 2px dashed rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      background: rgba(15, 23, 42, 0.55);
+      transition: border-color 0.2s, background 0.2s;
+      margin-bottom: 10px;
+    }
+
+    .upload-dropzone.dragover { border-color: var(--accent); background: var(--accent-soft); }
+    .avatar-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+    .avatar-controls input[type="url"] { flex: 1; min-width: 180px; }
+
+    .mini-thumb {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      display: none;
+    }
+
+    .link-item { display: grid; grid-template-columns: 1fr 1.45fr auto; gap: 8px; margin-bottom: 10px; align-items: center; }
+    .hint { font-size: 0.8rem; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+    .share-box {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .share-box input { flex: 1; min-width: 200px; background: rgba(15, 23, 42, 0.75); font-size: 0.82rem; }
+    .status-msg { margin-top: 8px; font-size: 0.85rem; color: var(--success); min-height: 20px; font-weight: 600; }
+    .warn-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      color: #fde68a;
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+
+    .profile-card {
+      background: linear-gradient(165deg, rgba(30, 41, 59, 0.94), rgba(11, 17, 32, 0.99));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 26px;
+      padding: 0 24px 34px;
+      text-align: center;
+      box-shadow: 0 25px 55px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner-area {
+      height: 132px;
+      margin: 0 -24px -58px;
+      background-size: cover;
+      background-position: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .avatar-wrap { position: relative; width: 120px; height: 120px; margin: 0 auto 14px; z-index: 2; }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #06101d;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      object-fit: cover;
+      border: 4px solid #111827;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .profile-name { margin: 0 0 6px; font-size: 1.65rem; font-weight: 800; }
+    .profile-meta { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin-bottom: 16px; }
+
+    .profile-role {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .profile-location { font-size: 0.84rem; color: var(--muted); }
+
+    .profile-bio {
+      margin: 0 auto 22px;
+      max-width: 520px;
+      color: #e2e8f0;
+      line-height: 1.75;
+      font-size: 0.96rem;
+      white-space: pre-line;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .adsense-slot-preview {
+      margin: 18px auto;
+      max-width: 480px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px dashed rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.06);
+      color: #fde68a;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    .adsense-slot-preview small { display: block; color: var(--muted); margin-top: 4px; font-family: monospace; }
+    .links-list { display: flex; flex-direction: column; gap: 11px; max-width: 480px; margin: 0 auto; }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-radius: 15px;
+      text-decoration: none;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-weight: 600;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .social-link:hover {
+      transform: translateY(-2px);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .social-link span.arrow { color: var(--accent); font-size: 1.1rem; }
+    .card-footer { margin-top: 24px; font-size: 0.78rem; color: var(--muted); }
+
+    @media (max-width: 900px) {
+      .grid-layout { grid-template-columns: 1fr; }
+      .row-2, .link-item { grid-template-columns: 1fr; }
+      .color-swatches { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <div>
+        <h1 id="uiAppTitle">منشئ الصفحات الشخصية الاحترافية</h1>
+        <p id="uiAppSubtitle">منصة بـ 50 لغة وألوان احترافية للفنانين وصناع المحتوى والشخصيات مع إعلانات AdSense</p>
+      </div>
+      <div class="mode-switch">
+        <select id="langSelect" aria-label="Language Selector"></select>
+        <button type="button" id="toggleViewBtn">وضع العرض العام فقط</button>
+      </div>
+    </header>
+
+    <div class="grid-layout" id="mainGrid">
+      <section class="panel builder-panel">
+        <h2 id="uiBuilderHeading">إعداد الملف الشخصي</h2>
+
+        <div class="section-box">
+          <div class="section-title" id="uiSecIdentity">1. الهوية والصورة الشخصية</div>
+          <div class="row-2">
+            <div class="field">
+              <label for="nameInput" id="uiLabelName">الاسم الكامل أو الاسم الفني</label>
+              <input type="text" id="nameInput" />
+            </div>
+            <div class="field">
+              <label for="roleInput" id="uiLabelRole">الصفة / التخصص</label>
+              <input type="text" id="roleInput" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="locationInput" id="uiLabelLocation">المدينة أو الدولة (اختياري)</label>
+            <input type="text" id="locationInput" />
+          </div>
+
+          <div class="field">
+            <label id="uiLabelAvatar">الصورة الشخصية (ارفع صورة من جهازك أو اسحبها هنا)</label>
+            <div class="upload-dropzone" id="avatarDropzone">
+              <div class="avatar-controls">
+                <img id="miniAvatarPreview" class="mini-thumb" alt="صورة مصغرة" />
+                <label class="file-label" for="avatarFileInput" id="uiUploadBtn">📁 اختيار صورة من الجهاز</label>
+                <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" />
+                <button type="button" class="danger" id="clearAvatarBtn">إزالة الصورة</button>
+              </div>
+              <div style="margin-top:10px;">
+                <input type="url" id="avatarUrlInput" placeholder="https://..." />
+              </div>
+            </div>
+            <div class="hint" id="uiAvatarHint">يدعم JPG, PNG, WebP. تُدمج الصورة مباشرة في الملف المُحمَّل وتظهر فوراً.</div>
+          </div>
+
+          <div class="field">
+            <label id="uiLabelBanner">صورة غلاف خلفية (اختياري)</label>
+            <div class="avatar-controls">
+              <label class="file-label" for="bannerFileInput" id="uiUploadBannerBtn">🖼️ رفع صورة غلاف</label>
+              <input type="file" id="bannerFileInput" accept="image/*" style="display:none;" />
+              <button type="button" class="danger" id="clearBannerBtn">إزالة الغلاف</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <div class="section-title" id="uiSecColors">2. ألوان الملف الاحترافية وتخصيص المظهر</div>
+          <label id="uiLabelPalette">اختر لوناً احترافياً جاهزاً:</label>
+          <div class="color-swatches" id="colorSwatches"></div>
+
+          <div class="custom-color-row">
+            <input type="color" id="customColorInput" value="#38bdf8" aria-label="Custom Color" />
+            <span id="uiCustomColorLabel">أو اختر أي لون مخصص من لوحة الألوان</span>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <div class="section-title" id="uiSecBio">3. الوصف والنبذة التعريفية</div>
+          <div class="field">
+            <label for="bioInput" id="uiLabelBio">اكتب وصفك التعريفي بحرية</label>
+            <textarea id="bioInput"></textarea>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <div class="section-title" id="uiSecLinks">4. الروابط والمنصات الرسمية</div>
+          <div id="linksContainer"></div>
+          <button type="button" id="addLinkBtn">+ إضافة منصة أو رابط</button>
+        </div>
+
+        <div class="section-box">
+          <div class="section-title" id="uiSecAdsense">5. إعدادات إعلانات Google AdSense (اختياري)</div>
+          <div class="field">
+            <label for="adsenseClientInput" id="uiLabelAdClient">معرّف الناشر في AdSense (Publisher ID)</label>
+            <input type="text" id="adsenseClientInput" placeholder="ca-pub-0000000000000000" dir="ltr" />
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="adsenseTopSlotInput" id="uiLabelAdTop">معرّف الوحدة الإعلانية العلوية</label>
+              <input type="text" id="adsenseTopSlotInput" placeholder="1234567890" dir="ltr" />
+            </div>
+            <div class="field">
+              <label for="adsenseBottomSlotInput" id="uiLabelAdBottom">معرّف الوحدة الإعلانية السفلية</label>
+              <input type="text" id="adsenseBottomSlotInput" placeholder="0987654321" dir="ltr" />
+            </div>
+          </div>
+          <div class="hint" id="uiAdHint">تُدمج أكواد AdSense تلقائياً داخل ملف index.html المصدر لتعمل على دومينك المقبول في AdSense.</div>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" class="primary" id="downloadHtmlBtn">تحميل الصفحة الاحترافية (index.html)</button>
+          <button type="button" id="generateLinkBtn">توليد رابط مشاركة</button>
+          <button type="button" id="openPreviewTabBtn">فتح الصفحة في تبويب جديد</button>
+          <button type="button" id="resetDemoBtn">استعادة مثال افتراضي</button>
+        </div>
+
+        <div class="share-box">
+          <input type="text" id="shareUrlInput" readonly />
+          <button type="button" id="copyLinkBtn">نسخ الرابط</button>
+        </div>
+        <div class="status-msg" id="statusMsg"></div>
+        <div class="warn-note" id="envLinkNotice"></div>
+      </section>
+
+      <section class="panel">
+        <h2 id="uiPreviewHeading">معاينة الملف الشخصي المباشرة</h2>
+        <div class="profile-card" id="previewCard">
+          <div class="banner-area" id="previewBanner"></div>
+          <div class="avatar-wrap">
+            <img id="previewAvatarImg" class="avatar" alt="Avatar" style="display:none;" />
+            <div id="previewAvatarText" class="avatar">S</div>
+          </div>
+          <h3 class="profile-name" id="previewName">الاسم</h3>
+          <div class="profile-meta">
+            <span class="profile-role" id="previewRole">الصفة</span>
+            <span class="profile-location" id="previewLocation"></span>
+          </div>
+          <p class="profile-bio" id="previewBio"></p>
+
+          <div class="adsense-slot-preview" id="previewTopAd" style="display:none;">
+            <span id="uiAdTopBadge">مساحة إعلان Google AdSense (علوي)</span>
+            <small id="previewTopAdInfo"></small>
+          </div>
+
+          <div class="links-list" id="previewLinks"></div>
+
+          <div class="adsense-slot-preview" id="previewBottomAd" style="display:none;">
+            <span id="uiAdBottomBadge">مساحة إعلان Google AdSense (سفلي)</span>
+            <small id="previewBottomAdInfo"></small>
+          </div>
+
+          <div class="card-footer" id="previewFooter"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const LANGUAGES_50 = [
+      { code: "ar", name: "العربية", native: "العربية", rtl: true },
+      { code: "en", name: "English", native: "English", rtl: false },
+      { code: "fr", name: "French", native: "Français", rtl: false },
+      { code: "es", name: "Spanish", native: "Español", rtl: false },
+      { code: "de", name: "German", native: "Deutsch", rtl: false },
+      { code: "tr", name: "Turkish", native: "Türkçe", rtl: false },
+      { code: "it", name: "Italian", native: "Italiano", rtl: false },
+      { code: "pt", name: "Portuguese", native: "Português", rtl: false },
+      { code: "ru", name: "Russian", native: "Русский", rtl: false },
+      { code: "zh", name: "Chinese", native: "中文", rtl: false },
+      { code: "ja", name: "Japanese", native: "日本語", rtl: false },
+      { code: "ko", name: "Korean", native: "한국어", rtl: false },
+      { code: "hi", name: "Hindi", native: "हिन्दी", rtl: false },
+      { code: "fa", name: "Persian", native: "فارسی", rtl: true },
+      { code: "he", name: "Hebrew", native: "עברית", rtl: true },
+      { code: "ur", name: "Urdu", native: "اردو", rtl: true },
+      { code: "nl", name: "Dutch", native: "Nederlands", rtl: false },
+      { code: "sv", name: "Swedish", native: "Svenska", rtl: false },
+      { code: "no", name: "Norwegian", native: "Norsk", rtl: false },
+      { code: "da", name: "Danish", native: "Dansk", rtl: false },
+      { code: "fi", name: "Finnish", native: "Suomi", rtl: false },
+      { code: "pl", name: "Polish", native: "Polski", rtl: false },
+      { code: "cs", name: "Czech", native: "Čeština", rtl: false },
+      { code: "el", name: "Greek", native: "Ελληνικά", rtl: false },
+      { code: "ro", name: "Romanian", native: "Română", rtl: false },
+      { code: "hu", name: "Hungarian", native: "Magyar", rtl: false },
+      { code: "uk", name: "Ukrainian", native: "Українська", rtl: false },
+      { code: "th", name: "Thai", native: "ไทย", rtl: false },
+      { code: "vi", name: "Vietnamese", native: "Tiếng Việt", rtl: false },
+      { code: "id", name: "Indonesian", native: "Bahasa Indonesia", rtl: false },
+      { code: "ms", name: "Malay", native: "Bahasa Melayu", rtl: false },
+      { code: "tl", name: "Filipino", native: "Filipino", rtl: false },
+      { code: "sw", name: "Swahili", native: "Kiswahili", rtl: false },
+      { code: "bn", name: "Bengali", native: "বাংলা", rtl: false },
+      { code: "ta", name: "Tamil", native: "தமிழ்", rtl: false },
+      { code: "te", name: "Telugu", native: "తెలుగు", rtl: false },
+      { code: "mr", name: "Marathi", native: "मराठी", rtl: false },
+      { code: "gu", name: "Gujarati", native: "ગુજરાતી", rtl: false },
+      { code: "pa", name: "Punjabi", native: "ਪੰਜਾਬੀ", rtl: false },
+      { code: "hr", name: "Croatian", native: "Hrvatski", rtl: false },
+      { code: "sr", name: "Serbian", native: "Српски", rtl: false },
+      { code: "sk", name: "Slovak", native: "Slovenčina", rtl: false },
+      { code: "sl", name: "Slovenian", native: "Slovenščina", rtl: false },
+      { code: "bg", name: "Bulgarian", native: "Български", rtl: false },
+      { code: "lt", name: "Lithuanian", native: "Lietuvių", rtl: false },
+      { code: "lv", name: "Latvian", native: "Latviešu", rtl: false },
+      { code: "et", name: "Estonian", native: "Eesti", rtl: false },
+      { code: "is", name: "Icelandic", native: "Íslenska", rtl: false },
+      { code: "af", name: "Afrikaans", native: "Afrikaans", rtl: false },
+      { code: "cy", name: "Welsh", native: "Cymraeg", rtl: false }
+    ];
+
+    const PRO_PALETTE = [
+      { id: "ocean", title: "أزرق محيطي", primary: "#38bdf8", secondary: "#818cf8" },
+      { id: "gold", title: "ذهبي فاخر", primary: "#fbbf24", secondary: "#f59e0b" },
+      { id: "emerald", title: "زمردي أنيق", primary: "#34d399", secondary: "#10b981" },
+      { id: "violet", title: "بنفسجي إبداعي", primary: "#c084fc", secondary: "#6366f1" },
+      { id: "sunset", title: "غروب دافئ", primary: "#fb923c", secondary: "#f43f5e" },
+      { id: "crimson", title: "ياقوتي ملكي", primary: "#fb7185", secondary: "#e11d48" },
+      { id: "teal", title: "فيروزي حديث", primary: "#2dd4bf", secondary: "#06b6d4" },
+      { id: "rose", title: "وردي استوديو", primary: "#f472b6", secondary: "#c084fc" },
+      { id: "copper", title: "نحاسي دافئ", primary: "#f59e0b", secondary: "#ea580c" },
+      { id: "indigo", title: "نيلي عميق", primary: "#818cf8", secondary: "#3b82f6" },
+      { id: "lime", title: "ليموني عصري", primary: "#a3e635", secondary: "#22c55e" },
+      { id: "platinum", title: "بلاتيني هادئ", primary: "#cbd5e1", secondary: "#64748b" }
+    ];
+
+    const BASE_I18N = {
+      ar: {
+        appTitle: "منشئ الصفحات الشخصية الاحترافية",
+        appSubtitle: "منصة بـ 50 لغة وألوان احترافية للفنانين وصناع المحتوى والشخصيات مع إعلانات AdSense",
+        previewOnlyBtn: "وضع العرض العام فقط",
+        editModeBtn: "إظهار لوحة التعديل",
+        builderHeading: "إعداد الملف الشخصي",
+        secIdentity: "1. الهوية والصورة الشخصية",
+        labelName: "الاسم الكامل أو الاسم الفني",
+        labelRole: "الصفة / التخصص",
+        labelLocation: "المدينة أو الدولة (اختياري)",
+        labelAvatar: "الصورة الشخصية (ارفع صورة من جهازك أو اسحبها هنا)",
+        uploadBtn: "📁 اختيار صورة من الجهاز",
+        clearAvatarBtn: "إزالة الصورة",
+        avatarHint: "يدعم JPG, PNG, WebP. تُدمج الصورة مباشرة في الملف المُحمَّل وتظهر فوراً.",
+        labelBanner: "صورة غلاف خلفية (اختياري)",
+        uploadBannerBtn: "🖼️ رفع صورة غلاف",
+        clearBannerBtn: "إزالة الغلاف",
+        secColors: "2. ألوان الملف الاحترافية وتخصيص المظهر",
+        labelPalette: "اختر لوناً احترافياً جاهزاً:",
+        customColorLabel: "أو اختر أي لون مخصص من لوحة الألوان",
+        secBio: "3. الوصف والنبذة التعريفية",
+        labelBio: "اكتب وصفك التعريفي بحرية",
+        secLinks: "4. الروابط والمنصات الرسمية",
+        addLinkBtn: "+ إضافة منصة أو رابط",
+        deleteBtn: "حذف",
+        linkLabelPh: "اسم المنصة (YouTube, Spotify...)",
+        secAdsense: "5. إعدادات إعلانات Google AdSense (اختياري)",
+        labelAdClient: "معرّف الناشر في AdSense (Publisher ID)",
+        labelAdTop: "معرّف الوحدة الإعلانية العلوية",
+        labelAdBottom: "معرّف الوحدة الإعلانية السفلية",
+        adHint: "تُدمج أكواد AdSense تلقائياً داخل ملف index.html المصدر لتعمل على دومينك المقبول في AdSense.",
+        downloadBtn: "تحميل الصفحة الاحترافية (index.html)",
+        generateLinkBtn: "توليد رابط مشاركة",
+        openPreviewTabBtn: "فتح الصفحة في تبويب جديد",
+        resetBtn: "استعادة مثال افتراضي",
+        sharePh: "سيظهر الرابط هنا...",
+        copyBtn: "نسخ الرابط",
+        previewHeading: "معاينة الملف الشخصي المباشرة",
+        adTopBadge: "مساحة إعلان Google AdSense (علوي)",
+        adBottomBadge: "مساحة إعلان Google AdSense (سفلي)",
+        copiedMsg: "✅ تم نسخ الرابط بنجاح.",
+        linkGeneratedMsg: "✅ تم توليد الرابط. يمكنك نسخه أو فتحه في تبويب جديد.",
+        downloadedMsg: "✅ تم تحميل ملف index.html الاحترافي بنجاح.",
+        imgUploadedMsg: "✅ تم رفع الصورة بنجاح وتظهر الآن في المعاينة.",
+        envNotice: "ملاحظة: للحصول على رابط عام (https://...) يفتحه أي شخص من أي مكان، ارفع ملف index.html المُحمَّل على استضافة ويب أو GitHub Pages، أو افتح الصفحة في تبويب جديد لمعاينتها فوراً."
+      },
+      en: {
+        appTitle: "Pro Personal Page Builder",
+        appSubtitle: "50-language builder with pro color palettes for artists, creators & public figures",
+        previewOnlyBtn: "Public View Only",
+        editModeBtn: "Show Editor",
+        builderHeading: "Profile Settings",
+        secIdentity: "1. Identity & Profile Photo",
+        labelName: "Full Name or Stage Name",
+        labelRole: "Title / Specialty",
+        labelLocation: "City or Country (Optional)",
+        labelAvatar: "Profile Photo (Upload from device or drag & drop)",
+        uploadBtn: "📁 Choose Photo",
+        clearAvatarBtn: "Remove",
+        avatarHint: "Supports JPG, PNG, WebP. Embedded directly in your exported page.",
+        labelBanner: "Cover Banner Image (Optional)",
+        uploadBannerBtn: "🖼️ Upload Banner",
+        clearBannerBtn: "Remove Banner",
+        secColors: "2. Pro Profile Colors & Theme",
+        labelPalette: "Pick a curated pro color:",
+        customColorLabel: "Or pick any custom color",
+        secBio: "3. Custom Bio & Description",
+        labelBio: "Write your own bio freely",
+        secLinks: "4. Official Links & Platforms",
+        addLinkBtn: "+ Add Link",
+        deleteBtn: "Delete",
+        linkLabelPh: "Platform (YouTube, Spotify...)",
+        secAdsense: "5. Google AdSense Settings (Optional)",
+        labelAdClient: "AdSense Publisher ID (ca-pub-...)",
+        labelAdTop: "Top Ad Unit Slot ID",
+        labelAdBottom: "Bottom Ad Unit Slot ID",
+        adHint: "AdSense code is automatically embedded in the exported index.html for your approved domain.",
+        downloadBtn: "Download Page (index.html)",
+        generateLinkBtn: "Generate Link",
+        openPreviewTabBtn: "Open in New Tab",
+        resetBtn: "Reset Default",
+        sharePh: "Link will appear here...",
+        copyBtn: "Copy Link",
+        previewHeading: "Live Profile Preview",
+        adTopBadge: "Google AdSense Slot (Top)",
+        adBottomBadge: "Google AdSense Slot (Bottom)",
+        copiedMsg: "✅ Link copied.",
+        linkGeneratedMsg: "✅ Link generated. Copy it or open in a new tab.",
+        downloadedMsg: "✅ Exported index.html successfully.",
+        imgUploadedMsg: "✅ Photo uploaded and updated in preview.",
+        envNotice: "Note: To get a public https:// link anyone can open, upload the downloaded index.html to web hosting or GitHub Pages, or open it in a new tab for instant preview."
+      }
+    };
+
+    function getTranslation(langCode) {
+      if (BASE_I18N[langCode]) return { ...BASE_I18N.en, ...BASE_I18N[langCode] };
+      const meta = LANGUAGES_50.find((l) => l.code === langCode) || LANGUAGES_50[1];
+      return { ...BASE_I18N.en, appSubtitle: `${meta.native} — ${BASE_I18N.en.appSubtitle}` };
+    }
+
+    function hexToRgb(hex) {
+      const clean = hex.replace("#", "");
+      if (clean.length !== 6) return { r: 56, g: 189, b: 248 };
+      const num = parseInt(clean, 16);
+      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+    }
+
+    function deriveSecondaryColor(hex) {
+      const { r, g, b } = hexToRgb(hex);
+      const nr = Math.min(255, Math.round(r * 0.72 + 55));
+      const ng = Math.min(255, Math.round(g * 0.72 + 65));
+      const nb = Math.min(255, Math.round(b * 0.72 + 95));
+      return `#${[nr, ng, nb].map((x) => x.toString(16).padStart(2, "0")).join("")}`;
+    }
+
+    function buildColorTheme(primaryHex, secondaryHex = "") {
+      const p = /^#[0-9a-fA-F]{6}$/.test(primaryHex) ? primaryHex : "#38bdf8";
+      const s = /^#[0-9a-fA-F]{6}$/.test(secondaryHex) ? secondaryHex : deriveSecondaryColor(p);
+      const { r, g, b } = hexToRgb(p);
+      return {
+        primary: p,
+        secondary: s,
+        softBg: `rgba(${r}, ${g}, ${b}, 0.16)`,
+        glowBg: `rgba(${r}, ${g}, ${b}, 0.24)`
+      };
+    }
+
+    const STORAGE_KEY = "pro_profile_builder_v4";
+
+    const DEFAULT_DATA = {
+      lang: "ar",
+      name: "Salh Alheib Klel",
+      role: "فنان ومنتج موسيقي وصانع محتوى",
+      location: "",
+      bio: "أهلاً بكم في صفحتي الرسمية. هنا تجدون أحدث أعمالي وقنواتي ومنصاتي المعتمدة للاستماع والمتابعة والتواصل.",
+      avatarDataUrl: "",
+      avatarUrlOnly: "",
+      bannerDataUrl: "",
+      primaryColor: "#38bdf8",
+      secondaryColor: "#818cf8",
+      adsClient: "",
+      adsTopSlot: "",
+      adsBottomSlot: "",
+      links: [
+        { label: "YouTube", url: "https://www.youtube.com/@SalhAlheibKlel" },
+        { label: "YouTube Music", url: "https://music.youtube.com/@SalhAlheibKlel" },
+        { label: "Spotify", url: "https://open.spotify.com/artist/5Lqa3R6atGFwxN1kWQ3OWu" },
+        { label: "Apple Music", url: "https://music.apple.com/us/artist/salh-alheib-klel/1495470773" }
+      ]
+    };
+
+    let uploadedAvatarDataUrl = "";
+    let uploadedBannerDataUrl = "";
+
+    const els = {
+      langSelect: document.getElementById("langSelect"),
+      mainGrid: document.getElementById("mainGrid"),
+      toggleViewBtn: document.getElementById("toggleViewBtn"),
+      uiAppTitle: document.getElementById("uiAppTitle"),
+      uiAppSubtitle: document.getElementById("uiAppSubtitle"),
+      uiBuilderHeading: document.getElementById("uiBuilderHeading"),
+      uiSecIdentity: document.getElementById("uiSecIdentity"),
+      uiLabelName: document.getElementById("uiLabelName"),
+      uiLabelRole: document.getElementById("uiLabelRole"),
+      uiLabelLocation: document.getElementById("uiLabelLocation"),
+      uiLabelAvatar: document.getElementById("uiLabelAvatar"),
+      uiUploadBtn: document.getElementById("uiUploadBtn"),
+      clearAvatarBtn: document.getElementById("clearAvatarBtn"),
+      uiAvatarHint: document.getElementById("uiAvatarHint"),
+      uiLabelBanner: document.getElementById("uiLabelBanner"),
+      uiUploadBannerBtn: document.getElementById("uiUploadBannerBtn"),
+      clearBannerBtn: document.getElementById("clearBannerBtn"),
+      uiSecColors: document.getElementById("uiSecColors"),
+      uiLabelPalette: document.getElementById("uiLabelPalette"),
+      colorSwatches: document.getElementById("colorSwatches"),
+      customColorInput: document.getElementById("customColorInput"),
+      uiCustomColorLabel: document.getElementById("uiCustomColorLabel"),
+      uiSecBio: document.getElementById("uiSecBio"),
+      uiLabelBio: document.getElementById("uiLabelBio"),
+      uiSecLinks: document.getElementById("uiSecLinks"),
+      addLinkBtn: document.getElementById("addLinkBtn"),
+      uiSecAdsense: document.getElementById("uiSecAdsense"),
+      uiLabelAdClient: document.getElementById("uiLabelAdClient"),
+      uiLabelAdTop: document.getElementById("uiLabelAdTop"),
+      uiLabelAdBottom: document.getElementById("uiLabelAdBottom"),
+      uiAdHint: document.getElementById("uiAdHint"),
+      downloadHtmlBtn: document.getElementById("downloadHtmlBtn"),
+      generateLinkBtn: document.getElementById("generateLinkBtn"),
+      openPreviewTabBtn: document.getElementById("openPreviewTabBtn"),
+      resetDemoBtn: document.getElementById("resetDemoBtn"),
+      shareUrlInput: document.getElementById("shareUrlInput"),
+      copyLinkBtn: document.getElementById("copyLinkBtn"),
+      statusMsg: document.getElementById("statusMsg"),
+      envLinkNotice: document.getElementById("envLinkNotice"),
+      uiPreviewHeading: document.getElementById("uiPreviewHeading"),
+      uiAdTopBadge: document.getElementById("uiAdTopBadge"),
+      uiAdBottomBadge: document.getElementById("uiAdBottomBadge"),
+      nameInput: document.getElementById("nameInput"),
+      roleInput: document.getElementById("roleInput"),
+      locationInput: document.getElementById("locationInput"),
+      avatarDropzone: document.getElementById("avatarDropzone"),
+      miniAvatarPreview: document.getElementById("miniAvatarPreview"),
+      avatarFileInput: document.getElementById("avatarFileInput"),
+      avatarUrlInput: document.getElementById("avatarUrlInput"),
+      bannerFileInput: document.getElementById("bannerFileInput"),
+      bioInput: document.getElementById("bioInput"),
+      linksContainer: document.getElementById("linksContainer"),
+      adsenseClientInput: document.getElementById("adsenseClientInput"),
+      adsenseTopSlotInput: document.getElementById("adsenseTopSlotInput"),
+      adsenseBottomSlotInput: document.getElementById("adsenseBottomSlotInput"),
+      previewBanner: document.getElementById("previewBanner"),
+      previewAvatarImg: document.getElementById("previewAvatarImg"),
+      previewAvatarText: document.getElementById("previewAvatarText"),
+      previewName: document.getElementById("previewName"),
+      previewRole: document.getElementById("previewRole"),
+      previewLocation: document.getElementById("previewLocation"),
+      previewBio: document.getElementById("previewBio"),
+      previewTopAd: document.getElementById("previewTopAd"),
+      previewTopAdInfo: document.getElementById("previewTopAdInfo"),
+      previewLinks: document.getElementById("previewLinks"),
+      previewBottomAd: document.getElementById("previewBottomAd"),
+      previewBottomAdInfo: document.getElementById("previewBottomAdInfo"),
+      previewFooter: document.getElementById("previewFooter")
+    };
+
+    LANGUAGES_50.forEach((lang, idx) => {
+      const opt = document.createElement("option");
+      opt.value = lang.code;
+      opt.textContent = `${idx + 1}. ${lang.native} (${lang.name})`;
+      els.langSelect.appendChild(opt);
+    });
+
+    PRO_PALETTE.forEach((item) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "swatch-btn";
+      btn.title = item.title;
+      btn.dataset.primary = item.primary;
+      btn.dataset.secondary = item.secondary;
+      btn.style.background = `linear-gradient(135deg, ${item.primary}, ${item.secondary})`;
+      btn.addEventListener("click", () => {
+        els.customColorInput.value = item.primary;
+        els.customColorInput.dataset.secondary = item.secondary;
+        highlightActiveSwatch(item.primary);
+        renderPreview();
+        saveToLocal();
+      });
+      els.colorSwatches.appendChild(btn);
+    });
+
+    function highlightActiveSwatch(hex) {
+      const lower = hex.toLowerCase();
+      els.colorSwatches.querySelectorAll(".swatch-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.primary.toLowerCase() === lower);
+      });
+    }
+
+    els.customColorInput.addEventListener("input", () => {
+      delete els.customColorInput.dataset.secondary;
+      highlightActiveSwatch(els.customColorInput.value);
+      renderPreview();
+      saveToLocal();
+    });
+
+    function currentLangMeta() {
+      return LANGUAGES_50.find((l) => l.code === els.langSelect.value) || LANGUAGES_50[0];
+    }
+
+    function applyLanguageUI() {
+      const meta = currentLangMeta();
+      const t = getTranslation(meta.code);
+      document.documentElement.lang = meta.code;
+      document.documentElement.dir = meta.rtl ? "rtl" : "ltr";
+
+      els.uiAppTitle.textContent = t.appTitle;
+      els.uiAppSubtitle.textContent = t.appSubtitle;
+      els.uiBuilderHeading.textContent = t.builderHeading;
+      els.uiSecIdentity.textContent = t.secIdentity;
+      els.uiLabelName.textContent = t.labelName;
+      els.uiLabelRole.textContent = t.labelRole;
+      els.uiLabelLocation.textContent = t.labelLocation;
+      els.uiLabelAvatar.textContent = t.labelAvatar;
+      els.uiUploadBtn.textContent = t.uploadBtn;
+      els.clearAvatarBtn.textContent = t.clearAvatarBtn;
+      els.uiAvatarHint.textContent = t.avatarHint;
+      els.uiLabelBanner.textContent = t.labelBanner;
+      els.uiUploadBannerBtn.textContent = t.uploadBannerBtn;
+      els.clearBannerBtn.textContent = t.clearBannerBtn;
+      els.uiSecColors.textContent = t.secColors;
+      els.uiLabelPalette.textContent = t.labelPalette;
+      els.uiCustomColorLabel.textContent = t.customColorLabel;
+      els.uiSecBio.textContent = t.secBio;
+      els.uiLabelBio.textContent = t.labelBio;
+      els.uiSecLinks.textContent = t.secLinks;
+      els.addLinkBtn.textContent = t.addLinkBtn;
+      els.uiSecAdsense.textContent = t.secAdsense;
+      els.uiLabelAdClient.textContent = t.labelAdClient;
+      els.uiLabelAdTop.textContent = t.labelAdTop;
+      els.uiLabelAdBottom.textContent = t.labelAdBottom;
+      els.uiAdHint.textContent = t.adHint;
+      els.downloadHtmlBtn.textContent = t.downloadBtn;
+      els.generateLinkBtn.textContent = t.generateLinkBtn;
+      els.openPreviewTabBtn.textContent = t.openPreviewTabBtn;
+      els.resetDemoBtn.textContent = t.resetBtn;
+      els.shareUrlInput.placeholder = t.sharePh;
+      els.copyLinkBtn.textContent = t.copyBtn;
+      els.uiPreviewHeading.textContent = t.previewHeading;
+      els.uiAdTopBadge.textContent = t.adTopBadge;
+      els.uiAdBottomBadge.textContent = t.adBottomBadge;
+      els.envLinkNotice.textContent = t.envNotice;
+
+      const isPreviewOnly = els.mainGrid.classList.contains("preview-only");
+      els.toggleViewBtn.textContent = isPreviewOnly ? t.editModeBtn : t.previewOnlyBtn;
+    }
+
+    function setStatus(msg) {
+      els.statusMsg.textContent = msg;
+    }
+
+    function isSafeUrl(url) {
+      try {
+        const parsed = new URL(url);
+        return parsed.protocol === "https:" || parsed.protocol === "http:";
+      } catch {
+        return false;
+      }
+    }
+
+    function isValidAdClient(val) {
+      return /^ca-pub-\d{10,20}$/.test(val.trim());
+    }
+
+    function isValidAdSlot(val) {
+      return /^\d{6,15}$/.test(val.trim());
+    }
+
+    function applyColorTheme(primaryHex, secondaryHex = "") {
+      const c = buildColorTheme(primaryHex, secondaryHex);
+      document.documentElement.style.setProperty("--accent", c.primary);
+      document.documentElement.style.setProperty("--accent-2", c.secondary);
+      document.documentElement.style.setProperty("--accent-soft", c.softBg);
+
+      els.previewRole.style.background = c.softBg;
+      els.previewRole.style.color = c.primary;
+      els.previewAvatarText.style.background = `linear-gradient(135deg, ${c.primary}, ${c.secondary})`;
+
+      if (!uploadedBannerDataUrl) {
+        els.previewBanner.style.backgroundImage = "none";
+        els.previewBanner.style.background = `linear-gradient(135deg, ${c.glowBg}, rgba(15, 23, 42, 0.35))`;
+      }
+      return c;
+    }
+
+    function createLinkRow(label = "", url = "") {
+      const t = getTranslation(els.langSelect.value);
+      const row = document.createElement("div");
+      row.className = "link-item";
+
+      const labelInp = document.createElement("input");
+      labelInp.type = "text";
+      labelInp.placeholder = t.linkLabelPh;
+      labelInp.value = label;
+      labelInp.addEventListener("input", () => { renderPreview(); saveToLocal(); });
+
+      const urlInp = document.createElement("input");
+      urlInp.type = "url";
+      urlInp.placeholder = "https://...";
+      urlInp.value = url;
+      urlInp.addEventListener("input", () => { renderPreview(); saveToLocal(); });
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "danger";
+      delBtn.textContent = t.deleteBtn;
+      delBtn.addEventListener("click", () => {
+        row.remove();
+        renderPreview();
+        saveToLocal();
+      });
+
+      row.append(labelInp, urlInp, delBtn);
+      els.linksContainer.appendChild(row);
+    }
+
+    function getActiveAvatarSource() {
+      if (uploadedAvatarDataUrl) return uploadedAvatarDataUrl;
+      const urlVal = els.avatarUrlInput.value.trim();
+      if (urlVal && isSafeUrl(urlVal)) return urlVal;
+      return "";
+    }
+
+    function collectData() {
+      const links = [];
+      els.linksContainer.querySelectorAll(".link-item").forEach((row) => {
+        const inputs = row.querySelectorAll("input");
+        const label = inputs[0].value.trim();
+        const url = inputs[1].value.trim();
+        if (label || url) links.push({ label: label || "Link", url });
+      });
+
+      const primary = els.customColorInput.value || "#38bdf8";
+      const secondary = els.customColorInput.dataset.secondary || deriveSecondaryColor(primary);
+
+      return {
+        lang: els.langSelect.value,
+        name: els.nameInput.value.trim() || "Profile",
+        role: els.roleInput.value.trim() || "Creator",
+        location: els.locationInput.value.trim(),
+        bio: els.bioInput.value.trim(),
+        avatarDataUrl: uploadedAvatarDataUrl,
+        avatarSource: getActiveAvatarSource(),
+        avatarUrlOnly: els.avatarUrlInput.value.trim(),
+        bannerDataUrl: uploadedBannerDataUrl,
+        primaryColor: primary,
+        secondaryColor: secondary,
+        adsClient: els.adsenseClientInput.value.trim(),
+        adsTopSlot: els.adsenseTopSlotInput.value.trim(),
+        adsBottomSlot: els.adsenseBottomSlotInput.value.trim(),
+        links
+      };
+    }
+
+    function saveToLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(collectData()));
+      } catch {}
+    }
+
+    function renderPreview() {
+      const data = collectData();
+      applyColorTheme(data.primaryColor, data.secondaryColor);
+
+      if (data.bannerDataUrl) {
+        els.previewBanner.style.backgroundImage = `url("${data.bannerDataUrl}")`;
+      }
+
+      els.previewName.textContent = data.name;
+      els.previewRole.textContent = data.role;
+
+      if (data.location) {
+        els.previewLocation.textContent = "• " + data.location;
+        els.previewLocation.style.display = "inline";
+      } else {
+        els.previewLocation.style.display = "none";
+      }
+
+      els.previewBio.textContent = data.bio;
+      els.previewBio.style.display = data.bio ? "block" : "none";
+
+      if (data.avatarSource) {
+        els.previewAvatarImg.onerror = () => {
+          els.previewAvatarImg.style.display = "none";
+          els.previewAvatarText.style.display = "flex";
+        };
+        els.previewAvatarImg.src = data.avatarSource;
+        els.previewAvatarImg.style.display = "block";
+        els.previewAvatarText.style.display = "none";
+
+        els.miniAvatarPreview.src = data.avatarSource;
+        els.miniAvatarPreview.style.display = "inline-block";
+      } else {
+        els.previewAvatarImg.style.display = "none";
+        els.miniAvatarPreview.style.display = "none";
+        els.previewAvatarText.style.display = "flex";
+        const firstChar = Array.from(data.name)[0] || "★";
+        els.previewAvatarText.textContent = firstChar.toUpperCase();
+      }
+
+      const validClient = isValidAdClient(data.adsClient);
+      if (validClient && isValidAdSlot(data.adsTopSlot)) {
+        els.previewTopAd.style.display = "block";
+        els.previewTopAdInfo.textContent = `${data.adsClient} | slot: ${data.adsTopSlot}`;
+      } else {
+        els.previewTopAd.style.display = "none";
+      }
+
+      if (validClient && isValidAdSlot(data.adsBottomSlot)) {
+        els.previewBottomAd.style.display = "block";
+        els.previewBottomAdInfo.textContent = `${data.adsClient} | slot: ${data.adsBottomSlot}`;
+      } else {
+        els.previewBottomAd.style.display = "none";
+      }
+
+      els.previewLinks.innerHTML = "";
+      data.links.forEach((item) => {
+        if (!isSafeUrl(item.url)) return;
+        const a = document.createElement("a");
+        a.className = "social-link";
+        a.href = item.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+
+        const titleSpan = document.createElement("span");
+        titleSpan.textContent = item.label;
+
+        const arrowSpan = document.createElement("span");
+        arrowSpan.className = "arrow";
+        arrowSpan.textContent = "↗";
+
+        a.append(titleSpan, arrowSpan);
+        els.previewLinks.appendChild(a);
+      });
+
+      els.previewFooter.textContent = `© ${new Date().getFullYear()} ${data.name}`;
+    }
+
+    function processImageFile(file, isBanner = false) {
+      if (!file || !file.type.startsWith("image/")) return;
+      const t = getTranslation(els.langSelect.value);
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const rawDataUrl = ev.target.result;
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const canvas = document.createElement("canvas");
+            const maxW = isBanner ? 900 : 360;
+            const maxH = isBanner ? 340 : 360;
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            if (w > maxW || h > maxH) {
+              const ratio = Math.min(maxW / w, maxH / h);
+              w = Math.round(w * ratio);
+              h = Math.round(h * ratio);
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            const compressed = canvas.toDataURL("image/jpeg", 0.86);
+            if (isBanner) uploadedBannerDataUrl = compressed;
+            else { uploadedAvatarDataUrl = compressed; els.avatarUrlInput.value = ""; }
+          } catch {
+            if (isBanner) uploadedBannerDataUrl = rawDataUrl;
+            else { uploadedAvatarDataUrl = rawDataUrl; els.avatarUrlInput.value = ""; }
+          }
+          renderPreview();
+          saveToLocal();
+          setStatus(t.imgUploadedMsg);
+        };
+        img.onerror = () => {
+          if (isBanner) uploadedBannerDataUrl = rawDataUrl;
+          else { uploadedAvatarDataUrl = rawDataUrl; els.avatarUrlInput.value = ""; }
+          renderPreview();
+          saveToLocal();
+          setStatus(t.imgUploadedMsg);
+        };
+        img.src = rawDataUrl;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    els.avatarFileInput.addEventListener("change", (e) => {
+      if (e.target.files && e.target.files[0]) processImageFile(e.target.files[0], false);
+    });
+
+    els.bannerFileInput.addEventListener("change", (e) => {
+      if (e.target.files && e.target.files[0]) processImageFile(e.target.files[0], true);
+    });
+
+    els.avatarDropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      els.avatarDropzone.classList.add("dragover");
+    });
+    els.avatarDropzone.addEventListener("dragleave", () => els.avatarDropzone.classList.remove("dragover"));
+    els.avatarDropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      els.avatarDropzone.classList.remove("dragover");
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) processImageFile(e.dataTransfer.files[0], false);
+    });
+
+    els.avatarUrlInput.addEventListener("input", () => {
+      if (els.avatarUrlInput.value.trim()) uploadedAvatarDataUrl = "";
+      renderPreview();
+      saveToLocal();
+    });
+
+    els.clearAvatarBtn.addEventListener("click", () => {
+      uploadedAvatarDataUrl = "";
+      els.avatarUrlInput.value = "";
+      els.avatarFileInput.value = "";
+      renderPreview();
+      saveToLocal();
+    });
+
+    els.clearBannerBtn.addEventListener("click", () => {
+      uploadedBannerDataUrl = "";
+      els.bannerFileInput.value = "";
+      renderPreview();
+      saveToLocal();
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function buildAdUnitHtml(client, slot) {
+      if (!isValidAdClient(client) || !isValidAdSlot(slot)) return "";
+      return `
+    <div class="ad-box">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="${client}"
+           data-ad-slot="${slot}"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});<\/script>
+    </div>`;
+    }
+
+    function buildStandaloneHtmlDocument() {
+      const data = collectData();
+      const meta = LANGUAGES_50.find((l) => l.code === data.lang) || LANGUAGES_50[0];
+      const c = buildColorTheme(data.primaryColor, data.secondaryColor);
+      const validClient = isValidAdClient(data.adsClient);
+      const hasAnyAd = validClient && (isValidAdSlot(data.adsTopSlot) || isValidAdSlot(data.adsBottomSlot));
+
+      const adsenseHeadScript = hasAnyAd
+        ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${data.adsClient}" crossorigin="anonymous"><\/script>`
+        : "";
+
+      const topAdHtml = buildAdUnitHtml(data.adsClient, data.adsTopSlot);
+      const bottomAdHtml = buildAdUnitHtml(data.adsClient, data.adsBottomSlot);
+
+      const safeLinks = data.links
+        .filter((l) => isSafeUrl(l.url))
+        .map(
+          (l) =>
+            `<a class="btn" href="${encodeURI(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} <span>↗</span></a>`
+        )
+        .join("\n      ");
+
+      const avatarBlock = data.avatarSource
+        ? `<img class="avatar" src="${data.avatarSource}" alt="${escapeHtml(data.name)}" />`
+        : `<div class="avatar">${escapeHtml((Array.from(data.name)[0] || "★").toUpperCase())}</div>`;
+
+      const bannerStyle = data.bannerDataUrl
+        ? `background-image: url('${data.bannerDataUrl}'); background-size: cover; background-position: center;`
+        : `background: linear-gradient(135deg, ${c.glowBg}, rgba(15, 23, 42, 0.35));`;
+
+      const metaDescription = escapeHtml((data.bio || `${data.name} - ${data.role}`).slice(0, 160));
+
+      return `<!DOCTYPE html>
+<html lang="${meta.code}" dir="${meta.rtl ? "rtl" : "ltr"}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="${metaDescription}" />
+  <title>${escapeHtml(data.name)} | ${escapeHtml(data.role)}</title>
+  ${adsenseHeadScript}
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #1e293b, #0b1120 65%);
+      color: #f8fafc;
+    }
+    .card {
+      width: 100%;
+      max-width: 540px;
+      background: rgba(30, 41, 59, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 26px;
+      padding: 0 24px 36px;
+      text-align: center;
+      box-shadow: 0 25px 55px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+    .banner {
+      height: 135px;
+      margin: 0 -24px -58px;
+      ${bannerStyle}
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .avatar {
+      position: relative;
+      z-index: 2;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #06101d;
+      background: linear-gradient(135deg, ${c.primary}, ${c.secondary});
+      object-fit: cover;
+      border: 4px solid #111827;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+    h1 { margin: 0 0 8px; font-size: 1.65rem; }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .role {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: ${c.softBg};
+      color: ${c.primary};
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .loc { color: #94a3b8; font-size: 0.85rem; }
+    .bio {
+      color: #e2e8f0;
+      line-height: 1.75;
+      white-space: pre-line;
+      margin: 0 0 22px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .ad-box { margin: 18px 0; min-height: 60px; overflow: hidden; }
+    .links { display: flex; flex-direction: column; gap: 11px; }
+    .btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-radius: 15px;
+      text-decoration: none;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-weight: 600;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: ${c.primary};
+      background: ${c.softBg};
+    }
+    .btn span { color: ${c.primary}; }
+    footer { margin-top: 24px; font-size: 0.78rem; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="banner"></div>
+    ${avatarBlock}
+    <h1>${escapeHtml(data.name)}</h1>
+    <div class="meta">
+      <span class="role">${escapeHtml(data.role)}</span>
+      ${data.location ? `<span class="loc">• ${escapeHtml(data.location)}</span>` : ""}
+    </div>
+    ${data.bio ? `<p class="bio">${escapeHtml(data.bio)}</p>` : ""}
+    ${topAdHtml}
+    <div class="links">
+      ${safeLinks}
+    </div>
+    ${bottomAdHtml}
+    <footer>© ${new Date().getFullYear()} ${escapeHtml(data.name)}</footer>
+  </main>
+</body>
+</html>`;
+    }
+
+    function exportStandaloneHtml() {
+      const t = getTranslation(els.langSelect.value);
+      const htmlDoc = buildStandaloneHtmlDocument();
+      const blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      setStatus(t.downloadedMsg);
+    }
+
+    function encodePayload(obj) {
+      const jsonStr = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let binary = "";
+      bytes.forEach((b) => (binary += String.fromCharCode(b)));
+      return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodePayload(token) {
+      const base64 = token.replace(/-/g, "+").replace(/_/g, "/");
+      const padded = base64 + "=".repeat((4 - (base64.length % 4)) % 4);
+      const binary = atob(padded);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function buildShareUrl() {
+      const data = collectData();
+      const lightweight = {
+        lang: data.lang,
+        name: data.name,
+        role: data.role,
+        location: data.location,
+        bio: data.bio,
+        avatarUrlOnly: data.avatarUrlOnly,
+        primaryColor: data.primaryColor,
+        secondaryColor: data.secondaryColor,
+        adsClient: data.adsClient,
+        adsTopSlot: data.adsTopSlot,
+        adsBottomSlot: data.adsBottomSlot,
+        links: data.links
+      };
+      const encoded = encodePayload(lightweight);
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        const url = new URL(window.location.href);
+        url.searchParams.set("p", encoded);
+        return url.toString();
+      }
+      const htmlDoc = buildStandaloneHtmlDocument();
+      return "data:text/html;charset=utf-8," + encodeURIComponent(htmlDoc);
+    }
+
+    function populateForm(data) {
+      els.langSelect.value = LANGUAGES_50.some((l) => l.code === data.lang) ? data.lang : "ar";
+      els.nameInput.value = data.name || "";
+      els.roleInput.value = data.role || "";
+      els.locationInput.value = data.location || "";
+      els.bioInput.value = data.bio || "";
+      els.avatarUrlInput.value = data.avatarUrlOnly || "";
+      uploadedAvatarDataUrl = data.avatarDataUrl || "";
+      uploadedBannerDataUrl = data.bannerDataUrl || "";
+
+      const pCol = /^#[0-9a-fA-F]{6}$/.test(data.primaryColor) ? data.primaryColor : "#38bdf8";
+      els.customColorInput.value = pCol;
+      if (data.secondaryColor) els.customColorInput.dataset.secondary = data.secondaryColor;
+      highlightActiveSwatch(pCol);
+
+      els.adsenseClientInput.value = data.adsClient || "";
+      els.adsenseTopSlotInput.value = data.adsTopSlot || "";
+      els.adsenseBottomSlotInput.value = data.adsBottomSlot || "";
+      els.linksContainer.innerHTML = "";
+      const list = Array.isArray(data.links) && data.links.length ? data.links : DEFAULT_DATA.links;
+      list.forEach((l) => createLinkRow(l.label || "", l.url || ""));
+      applyLanguageUI();
+      renderPreview();
+    }
+
+    els.langSelect.addEventListener("change", () => {
+      applyLanguageUI();
+      renderPreview();
+      saveToLocal();
+    });
+
+    [
+      els.nameInput,
+      els.roleInput,
+      els.locationInput,
+      els.bioInput,
+      els.adsenseClientInput,
+      els.adsenseTopSlotInput,
+      els.adsenseBottomSlotInput
+    ].forEach((el) => {
+      el.addEventListener("input", () => { renderPreview(); saveToLocal(); });
+      el.addEventListener("change", () => { renderPreview(); saveToLocal(); });
+    });
+
+    els.addLinkBtn.addEventListener("click", () => {
+      createLinkRow("", "");
+      renderPreview();
+      saveToLocal();
+    });
+
+    els.downloadHtmlBtn.addEventListener("click", exportStandaloneHtml);
+
+    els.generateLinkBtn.addEventListener("click", () => {
+      const t = getTranslation(els.langSelect.value);
+      const link = buildShareUrl();
+      els.shareUrlInput.value = link;
+      setStatus(t.linkGeneratedMsg);
+    });
+
+    els.openPreviewTabBtn.addEventListener("click", () => {
+      const htmlDoc = buildStandaloneHtmlDocument();
+      const blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8" });
+      const blobUrl = URL.createObjectURL(blob);
+      window.open(blobUrl, "_blank", "noopener,noreferrer");
+    });
+
+    els.copyLinkBtn.addEventListener("click", async () => {
+      const t = getTranslation(els.langSelect.value);
+      const val = els.shareUrlInput.value || buildShareUrl();
+      els.shareUrlInput.value = val;
+      els.shareUrlInput.focus();
+      els.shareUrlInput.select();
+      try {
+        await navigator.clipboard.writeText(val);
+        setStatus(t.copiedMsg);
+      } catch {
+        try {
+          document.execCommand("copy");
+          setStatus(t.copiedMsg);
+        } catch {
+          setStatus("الرابط محدد في الخانة، يمكنك نسخه مباشرة (Ctrl+C).");
+        }
+      }
+    });
+
+    els.resetDemoBtn.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      populateForm(DEFAULT_DATA);
+      els.shareUrlInput.value = "";
+      setStatus("");
+    });
+
+    els.toggleViewBtn.addEventListener("click", () => {
+      els.mainGrid.classList.toggle("preview-only");
+      applyLanguageUI();
+    });
+
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const token = params.get("p");
+      if (token) {
+        try {
+          const decoded = decodePayload(token);
+          populateForm(decoded);
+          els.shareUrlInput.value = window.location.href;
+          els.mainGrid.classList.add("preview-only");
+          applyLanguageUI();
+          return;
+        } catch {}
+      }
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          populateForm(JSON.parse(saved));
+          return;
+        }
+      } catch {}
+      populateForm(DEFAULT_DATA);
+    })();
+  </script>
+</body>
+</html>
